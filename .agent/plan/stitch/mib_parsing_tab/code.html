@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MIB Parser - Parsing Tab</title>
+<script type="text/javascript" nonce="XOJ0BVE+zr3qdJZKBBAaLFbFzesxhK/xP1QmLnOdycs=" src="//lc.getunicorn.org?type=base-script&amp;ri=AABEDQARY29tLmdvb2dsZS5DaHJvbWUAI2NvbnRyaWJ1dGlvbi51c2VyY29udGVudC5nb29nbGUuY29t"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3c83f6",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101722",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-x-hidden">
+<div class="relative flex h-screen w-full flex-col overflow-hidden">
+<!-- Top Navigation Bar -->
+<header class="flex shrink-0 items-center justify-between whitespace-nowrap border-b border-solid border-[#223149] bg-[#101723] px-6 py-3">
+<div class="flex items-center gap-4 text-white">
+<div class="flex items-center justify-center size-8 bg-primary/20 rounded-lg text-primary">
+<span class="material-symbols-outlined text-2xl">dns</span>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">MIB Parser Pro</h2>
+</div>
+<div class="flex flex-1 justify-end gap-4 items-center">
+<button class="text-slate-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-9 border border-[#314668]" data-alt="User profile avatar gradient" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA2ki0vP17gHTvy1phxFxb6QW0z58ZiB7c00rDO9AaYpF_t6G4J3RIbNDCzRGtoWlIwIA_VgDJ4ulZfQRwqoBq604vea1NM2YNDuWcccMioqte-xEOKnD5oPrtydgnpeswxoTwb1OgR_4jRIdMaq4MF8w_LJUWlL1B_xmVrizqqRDo4cyGYUJG3EFSViuraau7kdKzPvEv0JUfGVLTVJJUx8Vy4GCUGSE9I-I90uYD8dbJwtcK5dVsxl5fikcKq03k7AdHW88dQcGZC");'>
+</div>
+</div>
+</header>
+<!-- Main Content Layout -->
+<div class="flex flex-1 overflow-hidden">
+<main class="flex flex-1 flex-col h-full relative">
+<!-- Tabs -->
+<div class="shrink-0 bg-[#101723] border-b border-[#314668] px-8 pt-2">
+<div class="flex gap-8 max-w-5xl mx-auto">
+<a class="flex items-center gap-2 border-b-[3px] border-b-primary text-white pb-3 pt-2 px-2" href="#">
+<span class="material-symbols-outlined text-[20px]">description</span>
+<span class="text-sm font-bold leading-normal">MIB Parsing</span>
+</a>
+<a class="flex items-center gap-2 border-b-[3px] border-b-transparent text-[#90a7cb] hover:text-white hover:border-b-slate-600 transition-colors pb-3 pt-2 px-2" href="#">
+<span class="material-symbols-outlined text-[20px]">network_check</span>
+<span class="text-sm font-bold leading-normal">SNMP Test</span>
+</a>
+</div>
+</div>
+<!-- Scrollable Content Area -->
+<div class="flex-1 overflow-y-auto custom-scrollbar">
+<div class="max-w-5xl mx-auto px-8 py-8 flex flex-col gap-8">
+<!-- Upload Section -->
+<section>
+<div class="flex flex-col items-center justify-center gap-4 rounded-xl border-2 border-dashed border-[#314668] bg-[#151e2d] px-6 py-10 transition-colors hover:border-primary/50 group cursor-pointer">
+<div class="p-4 rounded-full bg-[#223149] text-primary group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-4xl">cloud_upload</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<p class="text-white text-lg font-bold text-center">Drag &amp; Drop MIB files, folders, or ZIPs</p>
+<p class="text-[#90a7cb] text-sm text-center">Supports .mib, .my, .txt files</p>
+</div>
+<button class="mt-2 flex items-center justify-center rounded-lg h-9 px-5 bg-[#223149] hover:bg-[#2f4260] text-white text-sm font-bold transition-colors">
+                                    Browse Files
+                                </button>
+</div>
+</section>
+<!-- Selected Files List -->
+<section class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h3 class="text-white text-lg font-bold">Selected Files (3)</h3>
+<button class="text-xs font-medium text-primary hover:text-primary/80">Clear All</button>
+</div>
+<div class="flex flex-col gap-2">
+<!-- File Item 1 -->
+<div class="flex items-center gap-4 bg-[#151e2d] px-4 py-3 rounded-lg border border-[#223149] hover:border-[#314668] transition-colors group">
+<div class="text-primary flex items-center justify-center rounded-lg bg-[#223149] shrink-0 size-10">
+<span class="material-symbols-outlined text-[20px]">description</span>
+</div>
+<div class="flex flex-col flex-1 justify-center min-w-0">
+<p class="text-white text-sm font-medium truncate">RFC1213-MIB.txt</p>
+<p class="text-[#90a7cb] text-xs">12 KB</p>
+</div>
+<div class="text-[#22c55e] flex items-center gap-1 text-xs font-medium bg-[#22c55e]/10 px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                                        Ready
+                                    </div>
+<button class="shrink-0 text-[#90a7cb] hover:text-red-400 p-2 rounded-md hover:bg-[#223149] transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+<!-- File Item 2 -->
+<div class="flex items-center gap-4 bg-[#151e2d] px-4 py-3 rounded-lg border border-[#223149] hover:border-[#314668] transition-colors group">
+<div class="text-primary flex items-center justify-center rounded-lg bg-[#223149] shrink-0 size-10">
+<span class="material-symbols-outlined text-[20px]">description</span>
+</div>
+<div class="flex flex-col flex-1 justify-center min-w-0">
+<p class="text-white text-sm font-medium truncate">CISCO-SMI.my</p>
+<p class="text-[#90a7cb] text-xs">4 KB</p>
+</div>
+<div class="text-[#22c55e] flex items-center gap-1 text-xs font-medium bg-[#22c55e]/10 px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                                        Ready
+                                    </div>
+<button class="shrink-0 text-[#90a7cb] hover:text-red-400 p-2 rounded-md hover:bg-[#223149] transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+<!-- File Item 3 -->
+<div class="flex items-center gap-4 bg-[#151e2d] px-4 py-3 rounded-lg border border-[#223149] hover:border-[#314668] transition-colors group">
+<div class="text-primary flex items-center justify-center rounded-lg bg-[#223149] shrink-0 size-10">
+<span class="material-symbols-outlined text-[20px]">folder_zip</span>
+</div>
+<div class="flex flex-col flex-1 justify-center min-w-0">
+<p class="text-white text-sm font-medium truncate">SNMPv2-MIB-Pack.zip</p>
+<p class="text-[#90a7cb] text-xs">156 KB</p>
+</div>
+<div class="text-[#eab308] flex items-center gap-1 text-xs font-medium bg-[#eab308]/10 px-2 py-1 rounded">
+<span class="material-symbols-outlined text-[14px]">hourglass_empty</span>
+                                        Scanning
+                                    </div>
+<button class="shrink-0 text-[#90a7cb] hover:text-red-400 p-2 rounded-md hover:bg-[#223149] transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Configuration Section -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 bg-[#151e2d] rounded-xl border border-[#223149]">
+<!-- Output Mode -->
+<div class="flex flex-col gap-3">
+<h4 class="text-white text-sm font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-lg text-primary">output</span>
+                                    Output Mode
+                                </h4>
+<div class="flex flex-col gap-2">
+<label class="relative flex cursor-pointer items-start gap-3 rounded-lg border border-[#314668] bg-[#101723] p-3 hover:bg-[#1a2436] transition-colors has-[:checked]:border-primary has-[:checked]:bg-primary/10">
+<div class="flex items-center h-5">
+<input checked="" class="size-4 border-gray-300 text-primary focus:ring-primary" name="output_mode" type="radio"/>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-medium text-white">Individual JSON Files</span>
+<span class="text-xs text-[#90a7cb]">Create a separate JSON file for each parsed MIB.</span>
+</div>
+</label>
+<label class="relative flex cursor-pointer items-start gap-3 rounded-lg border border-[#314668] bg-[#101723] p-3 hover:bg-[#1a2436] transition-colors has-[:checked]:border-primary has-[:checked]:bg-primary/10">
+<div class="flex items-center h-5">
+<input class="size-4 border-gray-300 text-primary focus:ring-primary" name="output_mode" type="radio"/>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-medium text-white">Unified JSON File</span>
+<span class="text-xs text-[#90a7cb]">Merge all parsed results into a single output file.</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Storage Path -->
+<div class="flex flex-col gap-3">
+<h4 class="text-white text-sm font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-lg text-primary">folder_open</span>
+                                    Storage Path
+                                </h4>
+<div class="flex flex-col gap-2 h-full justify-start">
+<label class="text-xs text-[#90a7cb]">Destination Directory</label>
+<div class="flex gap-2">
+<div class="flex-1 relative">
+<input class="w-full h-10 rounded-lg bg-[#101723] border border-[#314668] px-3 text-sm text-gray-300 focus:outline-none focus:border-primary" readonly="" type="text" value="C:/Users/Admin/Documents/MIB_JSON/"/>
+</div>
+<button class="h-10 px-4 rounded-lg bg-[#223149] hover:bg-[#2f4260] border border-[#314668] text-white text-sm font-medium transition-colors whitespace-nowrap">
+                                            Change Path
+                                        </button>
+</div>
+<p class="text-xs text-[#90a7cb] mt-1">Free space: 145 GB available</p>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Footer / Action Area -->
+<div class="shrink-0 border-t border-[#223149] bg-[#101723] p-6 pb-8">
+<div class="max-w-5xl mx-auto flex flex-col gap-4">
+<div class="flex items-center justify-between text-sm mb-1">
+<span class="font-medium text-white">Converting...</span>
+<span class="font-bold text-primary">75%</span>
+</div>
+<!-- Progress Bar -->
+<div class="h-2 w-full rounded-full bg-[#223149] overflow-hidden">
+<div class="h-full rounded-full bg-primary transition-all duration-500 ease-out" style="width: 75%"></div>
+</div>
+<div class="flex items-center justify-between mt-2">
+<p class="text-xs text-[#90a7cb]">Currently parsing: <span class="text-white font-mono">SNMPv2-MIB-Pack.zip</span></p>
+<button class="flex items-center justify-center gap-2 rounded-lg bg-primary hover:bg-blue-600 text-white font-bold h-12 px-8 shadow-lg shadow-blue-900/20 transition-all hover:scale-[1.02]">
+<span class="material-symbols-outlined">play_arrow</span>
+                                Start Conversion
+                            </button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>
